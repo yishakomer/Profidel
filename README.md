@@ -1,5 +1,5 @@
 # Profidel
-Amharic ASCII and UNICODE keyboard driver ( Historical Archive
+Amharic ASCII and UNICODE keyboard driver ( Historical Archive )
 # ProfidelKey - Amharic Keyboard Driver for Windows
 
 > A legacy Amharic keyboard driver for Microsoft Windows that brought Ethiopic text input to Windows before native Unicode support became widely available.
