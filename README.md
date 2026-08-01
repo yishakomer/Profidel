@@ -1,66 +1,86 @@
 # Profidel
 Amharic ASCII and UNICODE keyboard driver ( Historical Archive )
-# ProfidelKey - Amharic Keyboard Driver for Windows
 
-> A legacy Amharic keyboard driver for Microsoft Windows that brought Ethiopic text input to Windows before native Unicode support became widely available.
+# ProfidelKey – Professional Fidel Keyboard Driver
 
-## Overview
-
-**ProfidelKey** is a Windows keyboard driver developed to enable users to type **Amharic** on legacy versions of Microsoft Windows. At the time this software was created, Windows had limited or no built-in support for the Ethiopic (Ge'ez) script, and most applications relied on custom ASCII fonts instead of Unicode.
-
-The project provides both **ASCII font-based typing** for legacy applications and **Unicode Ethiopic typing** for applications that support Unicode.
-
-One of its most notable features is **Automatic Font Detection**, which intelligently detects the active font in supported applications and automatically switches between English, ASCII Amharic, and Unicode Amharic input modes without requiring manual intervention.
-
-The application is written entirely in **Borland Delphi (Object Pascal)**.
+> A legacy Amharic keyboard driver for Microsoft Windows, originally developed more than 22 years ago to bring Ethiopic text input to Windows before Unicode became widely supported.
 
 ---
 
-## Historical Background
+## About the Name
 
-Amharic is the official working language of Ethiopia and is written using the **Ethiopic (Ge'ez) script**, one of the oldest continuously used writing systems in the world.
+**Profidel** is derived from two words:
 
-Unlike alphabetic writing systems, Ethiopic is an **abugida**, where consonants are modified to represent different vowel sounds.
+- **Pro** – Professional
+- **Fidel (ፊደል)** – The Amharic word for the Ethiopic characters or alphabet.
 
-The writing system includes:
+Together, **Profidel** represents **Professional Ethiopic Text Input**.
+
+---
+
+# Overview
+
+ProfidelKey is a Windows keyboard driver developed in the early 2000s to enable users to type **Amharic** on Microsoft Windows during a time when the operating system provided little or no practical support for the Ethiopic script.
+
+The driver supports both:
+
+- **ASCII font-based typing** for legacy Windows applications.
+- **Unicode Ethiopic typing** for applications that support Unicode.
+
+One of the application's most distinctive features is **Automatic Font Detection**, which intelligently detects the active font in supported applications and automatically switches between **English**, **ASCII Amharic**, and **Unicode Amharic** typing modes.
+
+The application was written in **Borland Delphi (Object Pascal)** using the Win32 API.
+
+Today, more than two decades later, the project is being released as open source to preserve an important piece of Ethiopian software history and to serve as an educational resource for developers interested in legacy Windows programming, keyboard drivers, and multilingual computing.
+
+---
+
+# Historical Background
+
+Amharic is the official working language of Ethiopia and is written using the **Ethiopic (Ge'ez) script**, one of the world's oldest continuously used writing systems.
+
+Unlike alphabetic writing systems such as Latin, the Ethiopic script is an **abugida**, where each consonant changes form to represent different vowel sounds.
+
+The writing system consists of:
 
 - **33 Base Consonants**
 - **7 Vowel Orders** for each consonant
 - **231 Standard Character Forms** (33 × 7)
-- Additional labialized ("wa") forms
+- Additional labialized ("wa") character forms
 - Ethiopic numerals
-- Punctuation and extended Ethiopic letters
+- Traditional punctuation and extended Ethiopic letters
 
-Depending on the implementation, complete Amharic support typically requires approximately **250–280 distinct characters**.
+Depending on the implementation, complete support for Amharic requires approximately **250–280 characters**.
 
 ---
 
-## Why This Project Was Created
+# Why This Project Was Created
 
-When this software was originally developed:
+When ProfidelKey was originally developed:
 
-- Windows 98 and Windows ME had virtually no practical Amharic support.
+- Windows 98 and Windows ME had no practical Amharic support.
 - Unicode adoption was still in its early stages.
-- Most Windows applications only supported single-byte character sets.
-- Amharic documents depended on proprietary ASCII fonts.
+- Many Windows applications only supported single-byte character sets.
+- Most Amharic documents depended on proprietary ASCII fonts.
 
-ProfidelKey was designed to bridge that gap by allowing users to type Amharic naturally across Windows applications while supporting both legacy ASCII fonts and emerging Unicode applications.
-
----
-
-## Features
-
-- ✅ System-wide Amharic keyboard driver
-- ✅ Automatic font detection and keyboard mode switching
-- ✅ Supports both ASCII and Unicode typing
-- ✅ English ↔ Amharic automatic switching
-- ✅ Custom keyboard mappings
-- ✅ Lightweight native Win32 implementation
-- ✅ Written entirely in Borland Delphi (Object Pascal)
+ProfidelKey was created to bridge this gap by providing a system-wide keyboard driver that allowed users to type Amharic naturally while supporting both legacy ASCII fonts and the emerging Unicode standard.
 
 ---
 
-## Supported Operating Systems
+# Features
+
+- System-wide Amharic keyboard driver
+- Automatic font detection
+- Automatic English ↔ Amharic keyboard switching
+- ASCII font support for legacy applications
+- Unicode Ethiopic support
+- Custom keyboard mappings
+- Lightweight native Win32 implementation
+- Written entirely in Borland Delphi (Object Pascal)
+
+---
+
+# Supported Operating Systems
 
 - Windows 98
 - Windows ME
@@ -69,172 +89,153 @@ ProfidelKey was designed to bridge that gap by allowing users to type Amharic na
 
 ---
 
-## Automatic Font Detection
+# Automatic Font Detection
 
-One of ProfidelKey's unique features is its **Automatic Font Detection Engine**.
+One of ProfidelKey's most innovative features is its **Automatic Font Detection Engine**.
 
-Instead of requiring users to manually switch between English and Amharic keyboard layouts, the driver monitors the font selected in the active application.
+Instead of requiring users to manually switch keyboard layouts, the driver monitors the currently selected font in supported applications (such as Microsoft Word) and automatically selects the appropriate typing mode.
 
 For example:
 
 ```
 Times New Roman
         ↓
-English Keyboard
+English Mode
 
 Power Geez
         ↓
-ASCII Amharic
-
-Visual Geez Unicode
-        ↓
-Unicode Amharic
+ASCII Amharic Mode
 
 Nyala
         ↓
-Unicode Amharic
+Unicode Amharic Mode
 ```
-
-When the font changes (for example in Microsoft Word), ProfidelKey automatically detects the new font and switches the keyboard mapping accordingly.
 
 This provided a seamless multilingual typing experience years before similar features became common.
 
 ---
 
-## ASCII Font Mode
+# ASCII Font Mode
 
-Before Unicode became the universal standard, Amharic text was commonly displayed using custom fonts.
+Before Unicode became the universal standard, Amharic text was commonly represented using custom ASCII fonts.
 
-Instead of storing Ethiopic characters directly, applications stored ordinary ASCII characters while specially designed fonts displayed those bytes as Amharic glyphs.
+Rather than storing Ethiopic characters directly, applications stored standard ASCII characters while specially designed fonts displayed those bytes as Amharic glyphs.
 
-Example:
+This approach allowed users to:
 
-```
-Keyboard Input
-        ↓
-ASCII Character
-        ↓
-Custom Amharic Font
-        ↓
-Displayed Ethiopic Character
-```
-
-This allowed users to:
-
-- Create Amharic documents
-- Print Amharic text
+- Type Amharic in legacy Windows applications
+- Print Amharic documents
 - Exchange documents among users with the same fonts installed
-- Use Amharic in applications that had no Unicode support
+- Use Amharic in software that had no Unicode support
 
 ---
 
-## Unicode Mode
+# Unicode Mode
 
-For Unicode-aware applications, ProfidelKey generates proper Unicode Ethiopic characters, making documents portable without requiring custom fonts.
+When Unicode-compatible applications and fonts are detected, ProfidelKey generates proper Unicode Ethiopic characters.
 
-Unicode mode is automatically selected when a supported Unicode font is detected.
+This allows documents to be exchanged without requiring proprietary fonts and provides compatibility with modern software.
 
 ---
 
-## Project Structure
+# Repository Structure
 
-```
-KEY MAPPER CODE/
+```text
+Profidel Application/
 │
-├── Profidel.dat                  Keyboard mapping database
-├── ProfidelKey.dll               Keyboard driver DLL
-├── ProfidelKey.dpr               Main Delphi project
-├── ProfidelKey.dproj             Delphi project
-├── ProfidelKey.cfg               Compiler configuration
-├── ProfidelKey.res               Compiled resources
-├── Profidel.rsm                  Mapping/resource data
-├── ProfidelKey_icon.ico          Application icon
-├── ProfidelProject.groupproj     RAD Studio project group
+├── KEY MAPPER CODE/
+│   ├── Units/                     Delphi source units
+│   ├── (additional source files)
+│   └── ...
+│
+├── Profidel.dat                   Keyboard mapping database
+├── ProfidelKey.dpr                Main Delphi project
+├── ProfidelKey.dproj              Delphi project
+├── ProfidelKey.cfg                Compiler configuration
+├── ProfidelKey.res                Application resources
+├── Profidel.rsm                   Keyboard mapping/resource data
+├── ProfidelKey_icon.ico           Application icon
+├── ProfidelProject.groupproj      RAD Studio project group
+├── README.md
 └── Other Delphi project files
 ```
 
----
-
-## Architecture
-
-The project consists of several logical components:
-
-### Keyboard Engine
-
-Processes keyboard input and converts keystrokes into Amharic characters.
-
-### Font Detection Engine
-
-Detects the currently selected font in the active Windows application.
-
-### Mode Manager
-
-Automatically switches between:
-
-- English
-- ASCII Amharic
-- Unicode Amharic
-
-### Mapping Database
-
-Stores keyboard layouts, character mappings, and conversion rules.
-
-### Driver DLL
-
-Provides system-wide keyboard functionality across supported Windows applications.
+> **Note:** The main Delphi project is `ProfidelKey.dpr`. Most of the implementation is located under the `KEY MAPPER CODE` directory, with the Delphi source units organized in the `Units` folder.
 
 ---
 
-## Technologies
+# Technologies
 
 - Borland Delphi (Object Pascal)
 - Win32 API
 - Windows Keyboard Hooks
-- Custom ASCII Font Mapping
-- Unicode (Ethiopic Block)
+- ASCII font mapping
+- Unicode Ethiopic (when supported)
 
 ---
 
-## Legacy Significance
+# Educational Purpose
 
-ProfidelKey represents an important period in the history of Amharic computing.
+This project was written more than **22 years ago** and reflects the techniques used to support complex writing systems before Unicode became the universal standard.
 
-Before widespread Unicode adoption, software like ProfidelKey made it possible for Ethiopian users to create, edit, and print Amharic documents on Microsoft Windows systems that otherwise had no practical support for the language.
+Although modern versions of Windows now provide native Unicode support for the Ethiopic script, the software demonstrates how multilingual input methods were implemented during an important period in the evolution of personal computing.
 
-Its automatic font detection and seamless switching between English, ASCII Amharic, and Unicode modes were innovative features for their time.
+The source code is being released as open source to:
 
-Today, the project serves as both a historical archive and a reference implementation of legacy multilingual input methods on Windows.
+- Preserve an important part of the history of Amharic computing.
+- Serve as an educational resource for Delphi and Win32 developers.
+- Demonstrate keyboard driver development techniques.
+- Illustrate legacy ASCII font mapping strategies.
+- Provide insight into the transition from proprietary encodings to Unicode.
+
+The code has intentionally been preserved in much the same form as it was originally written, allowing future developers to study the design decisions, implementation techniques, and programming practices of that era.
 
 ---
 
-## Building
+# Building
 
-Open the Delphi project:
-
-```
-ProfidelKey.dpr
-```
-
-or the project group:
+Open either of the following projects using a compatible version of Borland Delphi or Embarcadero RAD Studio:
 
 ```
 ProfidelProject.groupproj
 ```
 
-using a compatible version of Borland Delphi / Embarcadero RAD Studio.
+or
 
-Compile the project to generate the keyboard driver DLL.
+```
+ProfidelKey.dpr
+```
+
+Compile the project using the appropriate Delphi compiler for your environment.
 
 ---
 
-## License
+# Author's Note
+
+I developed ProfidelKey more than twenty-two years ago, during a time when Amharic computing on Microsoft Windows was still in its infancy. Supporting the Ethiopic script required creative solutions because Windows and many applications had little or no native support for the language.
+
+One of the goals of this project was to make typing Amharic feel as natural as possible. The automatic font detection feature was designed to reduce manual switching between English and Amharic input, allowing the keyboard driver to adapt automatically as users changed fonts within their applications.
+
+Today, Unicode has largely solved many of the challenges that inspired this project. Rather than allowing the code to become lost over time, I have decided to release it as open source.
+
+My hope is that this project will serve as:
+
+- A historical record of early Amharic computing on Windows.
+- An educational resource for students and developers learning Delphi and Win32 programming.
+- A reference implementation for keyboard drivers and multilingual input methods.
+- A source of inspiration for those interested in the history of Ethiopian software development.
+
+If this project helps preserve a small part of that history or inspires someone to learn from it, then sharing it has been worthwhile.
+
+---
+
+# License
 
 This project is released under the license included in this repository.
 
 ---
 
-## Author
+## Acknowledgements
 
-Developed to advance Amharic computing on Microsoft Windows during the early years of Ethiopic language support.
+To everyone who contributed to the advancement of Amharic computing and the adoption of the Ethiopic script in the digital world, thank you for helping make technology more accessible to millions of users.
 
-If you use this project for research, preservation, or educational purposes, contributions and historical documentation are welcome.
