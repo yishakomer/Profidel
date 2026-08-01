@@ -1,0 +1,48 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{46F991BA-ACE6-4F74-B6DE-0F8A2118C2DE}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="ProfidelKey.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="..\Keyboard Hookder UI\Profidel.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="ProfidelKey">
+			<MSBuild Projects="ProfidelKey.dproj"/>
+		</Target>
+		<Target Name="ProfidelKey:Clean">
+			<MSBuild Targets="Clean" Projects="ProfidelKey.dproj"/>
+		</Target>
+		<Target Name="ProfidelKey:Make">
+			<MSBuild Targets="Make" Projects="ProfidelKey.dproj"/>
+		</Target>
+		<Target Name="Profidel">
+			<MSBuild Projects="..\Keyboard Hookder UI\Profidel.dproj"/>
+		</Target>
+		<Target Name="Profidel:Clean">
+			<MSBuild Targets="Clean" Projects="..\Keyboard Hookder UI\Profidel.dproj"/>
+		</Target>
+		<Target Name="Profidel:Make">
+			<MSBuild Targets="Make" Projects="..\Keyboard Hookder UI\Profidel.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="ProfidelKey;Profidel"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="ProfidelKey:Clean;Profidel:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="ProfidelKey:Make;Profidel:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>
