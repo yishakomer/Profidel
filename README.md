@@ -102,13 +102,10 @@ Times New Roman
         ↓
 English Mode
 
-Power Geez
+Geez Font Selected
         ↓
-ASCII Amharic Mode
+ASCII/Unicode Amharic Mode
 
-Nyala
-        ↓
-Unicode Amharic Mode
 ```
 
 This provided a seamless multilingual typing experience years before similar features became common.
